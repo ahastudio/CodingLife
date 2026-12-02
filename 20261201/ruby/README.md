@@ -40,17 +40,22 @@
 
 ### Part 2
 
-Part 1을 풀어야 열리므로 아직 확인하지 못했다.
+가장 적게 등장하는 ID 세 개를 찾아 곱한다.
+
+예시의 등장 횟수는 위 표와 같고, 하위 세 개는 45, 78, 55이다.
+`45 × 78 × 55 = 193050`이다.
 
 ### 접근
 
 1. ID별 등장 횟수를 센다(`tally`).
-2. 횟수 내림차순으로 정렬해 상위 세 개를 뽑는다.
+2. Part 1은 횟수가 많은 쪽, Part 2는 적은 쪽에서 세 개를 뽑는다
+   (`max_by(3)` / `min_by(3)`).
 3. 그 ID들을 곱한다.
 
-시간 복잡도는 입력 크기 N에 대해 O(N log K)이다(K는 ID 종류 수).
+시간 복잡도는 입력 크기 N에 대해 O(N + K log K)이다(K는 ID 종류 수).
 동률이나 ID 종류 부족 같은 예외 입력은 퍼즐이 보장한다고 보고 따로 처리하지
 않는다.
+내 입력은 Part 2에서 횟수 1인 ID가 둘, 횟수 2인 ID가 하나여서 경계 동률이 없다.
 
 ## 풀이 (Ruby)
 
@@ -58,19 +63,27 @@ Outside-in TDD로 바깥 경계부터 안쪽으로 진행한다.
 각 단계에서 테스트를 먼저 쓰고 실패(red)를 확인한 뒤 구현한다.
 
 1. 인수 테스트(`acceptance_test.rb`):
-   `ruby solve.rb example.txt`가 `186276`을 출력한다.
+   `ruby solve.rb example.txt`가 Part 1 `186276`과 Part 2 `193050`을
+   한 줄씩 출력한다.
 2. 단위 테스트(`solve_test.rb`), 바깥쪽부터:
-   `part1`은 텍스트에서 최빈 ID 세 개의 곱을 구한다.
+   `part1`은 최빈 ID 세 개의 곱, `part2`는 최소빈 ID 세 개의 곱을 구한다.
 3. 단위 테스트(`solve_test.rb`), 가장 안쪽:
-   `most_frequent`는 등장 횟수가 많은 순서대로 ID를 돌려준다.
+   `most_frequent`는 많은 순서, `least_frequent`는 적은 순서대로 ID를
+   돌려준다.
+
+Part 2도 같은 순서로 진행했다.
+인수 테스트 기대값을 먼저 바꿔 실패를 확인하고, `part2` 테스트,
+`least_frequent` 테스트 순으로 안쪽까지 red를 만든 뒤 안쪽부터 green으로
+채웠다.
 
 구현은 `solve.rb` 한 파일이다.
 
 ```sh
 ruby acceptance_test.rb   # 인수 테스트
 ruby solve_test.rb        # 단위 테스트
-ruby solve.rb example.txt # 예시 입력 → 186276
-ruby solve.rb input.txt   # 본인 퍼즐 입력
+ruby solve.rb example.txt # 예시 입력 → 186276, 193050
+ruby solve.rb input.txt   # 본인 퍼즐 입력 (Part 1, Part 2 순서로 출력)
 ```
 
-퍼즐 입력은 계정마다 다르고 로그인이 필요해서 `input.txt`는 포함하지 않았다.
+`input.txt`는 내 계정의 퍼즐 입력이다.
+퍼즐 입력은 계정마다 다르므로 다른 계정에서는 본인 입력으로 바꿔 사용한다.
