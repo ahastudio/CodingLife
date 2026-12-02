@@ -6,6 +6,6 @@ class AcceptanceTest < Minitest::Test
     output, status = Open3.capture2('ruby', 'solve.rb', 'example.txt', chdir: __dir__)
 
     assert status.success?
-    assert_equal "186276\n", output
+    assert_equal "186276\n193050\n", output
   end
 end
