@@ -1,0 +1,9 @@
+SHOVEL is between C and D
+A is at 100,200
+X is +1,+1 from Z
+B is +10,-20 from A
+C is between A and B
+Y is +4,+4 from A
+D is +6,+10 from C
+Y is between A and Z
+the elf lost his hat
