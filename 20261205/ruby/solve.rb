@@ -27,10 +27,13 @@ def reachable(buttons, presses)
 end
 
 def reachable_on_display(buttons)
-  Enumerator.produce([Set[0], Set[0]]) do |seen, frontier|
-    fresh = on_display(successors(frontier, buttons)) - seen
-    [seen | fresh, fresh]
-  end.find { |_seen, frontier| frontier.empty? }.first
+  Enumerator.produce([Set[0], Set[0]]) { |state| explore(buttons, *state) }
+            .find { |_seen, frontier| frontier.empty? }.first
+end
+
+def explore(buttons, seen, frontier)
+  fresh = on_display(successors(frontier, buttons)) - seen
+  [seen | fresh, fresh]
 end
 
 def successors(values, buttons)
@@ -52,10 +55,8 @@ def button(label)
 end
 
 def parse_button(label)
-  PATTERNS.lazy.filter_map do |pattern, operation|
-    match = pattern.match(label)
-    [operation, match.captures.map(&:to_i)] if match
-  end.first
+  pattern, operation = PATTERNS.find { |regex, _operation| regex.match?(label) }
+  [operation, label.match(pattern).captures.map(&:to_i)]
 end
 
 def append_digits(value, digits)
