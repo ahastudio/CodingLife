@@ -67,6 +67,8 @@ class SolveTest < Minitest::Test
   end
 
   def test_counts_steps_backward_from_the_start
-    assert_equal [1, 2, 3, 4, 5], %w[v b g y o].map { |c| steps_behind_start(c) }
+    steps = %w[v b g y o].map { |color| steps_behind_start(color) }
+
+    assert_equal [1, 2, 3, 4, 5], steps
   end
 end
