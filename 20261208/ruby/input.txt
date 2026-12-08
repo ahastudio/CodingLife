@@ -1,0 +1,3 @@
+Seed: kjfvqbtp
+Password start: 1506
+Password length: 16
