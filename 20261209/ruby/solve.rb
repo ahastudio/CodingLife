@@ -36,9 +36,9 @@ def link_directions(shape)
 end
 
 UP, DOWN, LEFT, RIGHT = DIRECTIONS.map { |direction| fit_table(direction) }
-LINK_DIRECTIONS = MASKS.first(6).each_index.to_h do |shape|
-  [MASKS[shape], link_directions(shape)]
-end.freeze
+LINK_DIRECTIONS = MASKS.first(6).each_index
+                       .to_h { |shape| [MASKS[shape], link_directions(shape)] }
+                       .freeze
 
 def part1(text)
   first_answer(deduce(parse(text)))
