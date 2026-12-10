@@ -37,7 +37,9 @@ Do not apply it to any other folder in this repo.
 - No comments; names carry the intent.
 - Method bodies of about 3 lines or fewer. Shrink while staying
   expressive; never pad.
-- Pure functions that do not mutate arguments.
+- Pure functions that do not mutate arguments. The one exception is a
+  working copy the function made itself and keeps inside.
+- No classes; keep everything in one `solve.rb`.
 - Stepdown order: callers above, callees below. Tests follow the same
   order as the methods.
 - No `end.method` chaining; use braces or leading-dot chains.
@@ -47,9 +49,8 @@ Do not apply it to any other folder in this repo.
 ## README (written in Korean)
 
 - Sections: problem analysis (input, Part 1, Part 2), approach,
-  efficiency, solution (Ruby: TDD steps, design principles, run
-  commands), and a note that `input.txt` is from Ashal's account and
-  differs per account.
+  efficiency, solution (Ruby: TDD steps, run commands), and a note that
+  `input.txt` is from Ashal's account and differs per account.
 - Put measured timings, verification, and caveats in the README. When
   asked to "update, sync, review the docs" (문서 업데이트, 동기화, 검토),
   check names and numbers against the code.
