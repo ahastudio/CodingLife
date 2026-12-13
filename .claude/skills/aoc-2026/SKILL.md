@@ -70,17 +70,33 @@ columns, short methods, tests) are checked every time, not at the end.
   for private mutable state, no mutation of arguments.
 - Never ship a version that does not finish on the real input in a
   reasonable time (target: a few seconds in total). Stop runaway runs.
+- Target: each day finishes in well under a second on the real input.
+  A first working version is a baseline, not the end; keep going until
+  the profile (step count, state count, allocations) shows nothing big.
+- Look for an invariant of the puzzle that removes search: reversible or
+  monotone steps (run backwards), piecewise-linear functions (carry
+  sorted interval boundaries, not points), independent components.
+- Sorted sets as flat boundary arrays (`bsearch_index`, slices, join
+  only at the seams) beat arrays of pairs plus sorting by a large
+  factor; keep order by construction instead of re-sorting.
 - Record baseline and final timings, and what was tried, in the README.
 
 ## Code style
 
 - No comments; names carry the intent.
-- Method bodies of at most 5 lines (the five-lines rule), aiming for
-  about 3. Split into well-named helpers while staying expressive; never
-  pad.
+- Method bodies of at most 5 lines (the five-lines rule); the aim is 3
+  or fewer. Never force it, but treat every 4th or 5th line as a prompt
+  to split off a named helper. `check.rb` prints `note:` lines for
+  methods over 3 lines (they do not fail the check); review each one.
+- Turn data into richer values at the edge (parse a condition into a
+  `Range`, a table of lambdas instead of `case` chains) so the core
+  methods stay one-liners.
 - Pure functions that do not mutate arguments. The one exception is a
   working copy the function made itself and keeps inside (for example a
   visited table captured by a closure).
+- Do not name a method after Minitest's own (`run`, `name`, `assert`,
+  `skip`, ...): `require_relative 'solve'` defines top-level methods that
+  collide with the test class. The check script flags these.
 - No classes; keep everything in one `solve.rb`.
 - Stepdown order: callers above, callees below. Tests follow the same
   order as the methods.

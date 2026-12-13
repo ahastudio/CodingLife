@@ -1,7 +1,9 @@
 LIMIT = 80
 BODY_LIMIT = 5
+AIM = 3
 HEADINGS = ['## 문제 분석', '### 입력', '### Part 1', '### Part 2', '### 접근',
             '### 효율', '## 풀이', 'input.txt'].freeze
+RESERVED = %w[run name assert refute skip pass fail flunk].freeze
 SLIPS = { /^\s*#(?!!)/ => 'comment', /^\s*end\./ => 'end.method chain',
           /^(class|def main\b)/ => 'class or main' }.freeze
 
@@ -30,6 +32,17 @@ def long_methods(path)
   methods_of(path)
     .select { |_, body| body.lines.count { |l| !l.strip.empty? } > BODY_LIMIT }
     .map { |name, _| "#{path}: #{name} has more than #{BODY_LIMIT} lines" }
+end
+
+def long_aim_notes(path)
+  methods_of(path)
+    .select { |_, body| body.lines.count { |l| !l.strip.empty? } > AIM }
+    .map { |name, _| "note: #{path}: #{name} is over #{AIM} lines" }
+end
+
+def reserved_names(path)
+  names = methods_of(path).map(&:first) & RESERVED
+  names.map { |name| "#{path}: #{name} clashes with Minitest" }
 end
 
 def style_slips(path)
@@ -84,11 +97,14 @@ def check(folder, strict)
   paths = Dir[File.join(folder, '*.rb')] + [File.join(folder, 'README.md')]
   solve = File.join(folder, 'solve.rb')
   paths.flat_map { |path| file_problems(path) } + long_methods(solve) +
+    reserved_names(solve) +
     style_slips(solve) + (strict ? test_naming(folder) : []) +
     missing_sections(File.join(folder, 'README.md'))
 end
 
 strict = ARGV.delete('--tests')
 problems = ARGV.flat_map { |folder| check(folder, strict) }
+notes = ARGV.flat_map { |folder| long_aim_notes(File.join(folder, 'solve.rb')) }
 puts problems.empty? ? 'ok' : problems
+puts notes
 exit(problems.empty? ? 0 : 1)
