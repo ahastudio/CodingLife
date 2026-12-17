@@ -1,0 +1,11 @@
+# Wails build output
+build/bin
+
+# Frontend (Vite)
+frontend/dist
+node_modules
+
+# Test coverage
+frontend/coverage
+coverage.out
+coverage.html

@@ -1,0 +1,11 @@
+{
+  "singleQuote": true,
+  "printWidth": 80,
+  "ignorePatterns": [
+    "dist",
+    "coverage",
+    "wailsjs",
+    "package-lock.json",
+    "package.json.md5"
+  ]
+}
